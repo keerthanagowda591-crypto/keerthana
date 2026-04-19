@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: #f5f7fa;
+  color: #333;
+  transition: 0.3s;
+}
+
+/* NAVBAR */
+nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background: linear-gradient(45deg, #4facfe, #00f2fe);
+  color: white;
+  position: sticky;
+  top: 0;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 1rem;
+  align-items: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 3rem 2rem;
+}
+
+.profile-img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 5px solid #4facfe;
+  object-fit: cover;
+  margin-bottom: 1rem;
+}
+
+.hero span {
+  color: #4facfe;
+}
+
+/* SECTIONS */
+section {
+  padding: 3rem 2rem;
+  margin: 1rem;
+  background: white;
+  border-radius: 10px;
+}
+
+/* CARDS */
+.card {
+  background: #f0f0f0;
+  padding: 1rem;
+  margin-top: 1rem;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  background: #4facfe;
+  color: white;
+  transform: scale(1.05);
+}
+
+/* SKILLS */
+.skill {
+  margin-top: 1rem;
+}
+
+.bar {
+  height: 8px;
+  background: #ddd;
+  border-radius: 5px;
+}
+
+.fill {
+  height: 100%;
+  background: #4facfe;
+  border-radius: 5px;
+}
+
+/* CERTIFICATES */
+.cert-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.cert-card {
+  padding: 1.2rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  color: white;
+  position: relative;
+  overflow: hidden;
+  transition: 0.4s;
+}
+
+.cert-card::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: -100%;
+  top: 0;
+  background: rgba(255,255,255,0.3);
+  transition: 0.5s;
+}
+
+.cert-card:hover::before {
+  left: 100%;
+}
+
+.cert-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* PROJECTS */
+.projects-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.project-card {
+  padding: 1.5rem;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  background: rgba(79, 172, 254, 0.15);
+  border: 1px solid rgba(79, 172, 254, 0.3);
+  transition: 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card::after {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(79,172,254,0.4), transparent);
+  top: -50%;
+  left: -50%;
+  transform: rotate(25deg);
+  opacity: 0;
+  transition: 0.5s;
+}
+
+.project-card:hover::after {
+  opacity: 1;
+}
+
+.project-card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 1rem;
+}
+
+/* DARK MODE */
+.dark-mode {
+  background: #121212;
+  color: white;
+}
+
+.dark-mode section {
+  background: #1e1e1e;
+}
+
+.dark-mode nav {
+  background: #222;
+}
+
+.dark-mode .project-card {
+  background: rgba(255,255,255,0.05);
+}
+
+.dark-mode .cert-card {
+  background: linear-gradient(45deg, #333, #555);
+}
+</style>
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <h2>MyPortfolio</h2>
+  <ul>
+    <li><b><a href="#home">Home</a></b></li>
+    <li><b><a href="#education">Education</a></b></li>
+    <li><b><a href="#skills">Skills</a></b></li>
+    <li><b><a href="#certificates">Certificates</a></b></li>
+    <li><b><a href="#interests">Interests</a></b></li>
+    <li><b><a href="#projects">Projects</a></b></li>
+    <li><b><a href="#contact">Contact</a></b></li>
+    <li><button onclick="toggleDark()">🌙</button></li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="hero">
+  <img src="image\profile.jpg.jpeg" class="profile-img">
+  <h1>Hello, I'm <span>KEERTHANA R</span></h1>
+  <h3>MCA Graduate</h3>
+<p class="objective"><b> 🎯 Objective: To secure a challenging position in a reputable organization where I can enhance my skills and contribute to company growth. </p>
+</b></section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <h2>Education</h2>
+
+  <div class="card">
+    <h3>Bachelor Of Computer Application</h3>
+    <p>JSS College Of Arts, Commerce & Science, Mysore</p>
+    <p>2025</p>
+  </div>
+
+  <div class="card">
+    <h3>PU Education</h3>
+    <p>Carmel Composite PU College, Nanjangud</p>
+    <p>2022</p>
+  </div>
+
+  <div class="card">
+    <h3>SSLC Education</h3>
+    <p>Rotary School, Nanjangud</p>
+    <p>2020</p>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2>Skills</h2>
+
+  <div class="skill">
+    <p>HTML</p>
+    <div class="bar"><div class="fill" style="width:90%"></div></div>
+  </div>
+
+  <div class="skill">
+    <p>CSS</p>
+    <div class="bar"><div class="fill" style="width:80%"></div></div>
+  </div>
+
+  <div class="skill">
+    <p>JavaScript</p>
+    <div class="bar"><div class="fill" style="width:70%"></div></div>
+  </div>
+
+  <div class="skill">
+    <p>Programming Languages</p>
+    <div class="bar"><div class="fill" style="width:85%"></div></div>
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certificates">
+  <h2>Certificates</h2>
+
+  <div class="cert-container">
+    <div class="cert-card">
+      <h3>📊 Data Science Internship</h3>
+      <p>Edu-Versity</p>
+    </div>
+
+    <div class="cert-card">
+      <h3>📄 Letter of Recommendation</h3>
+      <p>Edu-Versity</p>
+    </div>
+
+    <div class="cert-card">
+      <h3>🤖 AI Certificate</h3>
+      <p>Simplilearn</p>
+    </div>
+
+    <div class="cert-card">
+      <h3>📈 Machine Learning</h3>
+      <p>Simplilearn</p>
+    </div>
+
+    <div class="cert-card">
+      <h3>💼 Data Analytics Simulation</h3>
+      <p>Deloitte</p>
+    </div>
+
+    <div class="cert-card">
+      <h3>🧑‍💻 Technology Simulation</h3>
+      <p>Deloitte</p>
+    </div>
+  </div>
+</section>
+
+<!-- INTERESTS -->
+<section id="interests">
+  <h2>Interests</h2>
+  <div class="card">💻 Coding</div>
+  <div class="card">🎵 Music</div>
+  <div class="card">🌍 Travel</div>
+  <div class="card">📚 Teaching</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2>Projects</h2>
+
+  <div class="projects-container">
+    <div class="project-card">
+      <h3>🌱 Farmer's Eco-Friendly Enterprise</h3>
+      <p>Platform to rent tools, buy products, and manage farming services.</p>
+    </div>
+
+    <div class="project-card">
+      <h3>🌾 Smart Crop Management System</h3>
+      <p>Predicts weather, soil, and crop yield using real-time data.</p>
+    </div>
+
+    <div class="project-card">
+      <h3>💻 My Portfolio Webpage</h3>
+      <p>Responsive personal portfolio website.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact">
+  <h2>Contact Me</h2>
+
+  <form class="contact-form">
+    <input type="text" placeholder="Keerthana R" required>
+    <input type="email" placeholder="keerthanagowda591gmail.com" required>
+    <textarea rows="5" placeholder="Write your message..." required></textarea>
+    <button type="submit">Send Message 🚀</button>
+  </form>
+</section>
+
+<style>
+/* CONTACT SECTION */
+#contact {
+  padding: 3rem 2rem;
+  margin: 1rem;
+  background: white;
+  border-radius: 10px;
+  text-align: center;
+}
+
+/* FORM */
+.contact-form {
+  max-width: 500px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* INPUTS */
+.contact-form input,
+.contact-form textarea {
+  padding: 0.9rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  transition: 0.3s;
+  font-size: 1rem;
+}
+
+/* FOCUS EFFECT */
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #4facfe;
+  box-shadow: 0 0 10px rgba(79,172,254,0.5);
+}
+
+/* BUTTON */
+.contact-form button {
+  padding: 0.9rem;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(45deg, #4facfe, #00f2fe);
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* BUTTON HOVER */
+.contact-form button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+</style>
+```
+
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Keerthana R</p>
+</footer>
+
+<script>
+function toggleDark() {
+  document.body.classList.toggle("dark-mode");
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.onclick = function(e) {
+    e.preventDefault();
+    document.querySelector(this.getAttribute("href"))
+      .scrollIntoView({ behavior: "smooth" });
+  };
+});
+</script>
+
+</body>
+</html>
